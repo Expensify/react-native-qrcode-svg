@@ -51,7 +51,8 @@
   "resolutions": {
     "fast-xml-parser": "^5.7.0",
     "image-size": "2.0.4",
-    "selfsigned": "^5.5.0"
+    "selfsigned": "^5.5.0",
+    "websocket-driver": "^0.8.3"
   },
   "engines": {
     "node": ">=18"
