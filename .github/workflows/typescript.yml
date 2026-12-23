@@ -1,0 +1,41 @@
+name: Typecheck Example
+
+on:
+  pull_request:
+  merge_group:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    concurrency:
+      group: typecheck-example-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      # v5.0.0
+      - name: Check out Git repository
+        uses: actions/checkout@ff7abcd0c3c05ccf6adc123a8cd1fd4fb30fb493
+
+      # v6.0.0
+      - name: Setup Node.js
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Install library dependencies
+        run: npm ci
+
+      - name: Install Example dependencies
+        working-directory: Example
+        run: npx --yes --package=yarn@1.22.22 -- yarn install --frozen-lockfile
+
+      - name: Typecheck Example
+        working-directory: Example
+        run: npx --yes --package=yarn@1.22.22 -- yarn typecheck
