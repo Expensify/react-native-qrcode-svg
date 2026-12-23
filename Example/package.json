@@ -11,7 +11,7 @@
     "prettier": "prettier --write ./src/**/*.{tsx,ts}",
     "start": "react-native start",
     "test": "jest",
-    "tsc": "tsc",
+    "typecheck": "tsrs --noEmit",
     "postinstall": "node scripts/patchMetroImageSize.js"
   },
   "dependencies": {
@@ -44,6 +44,7 @@
     "prettier": "^3.2.5",
     "react-dom": "^18.2.0",
     "react-test-renderer": "18.2.0",
+    "tsrs": "7.1.0",
     "typescript": "5.0.4",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^5.2.7"

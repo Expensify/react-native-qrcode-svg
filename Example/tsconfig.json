@@ -4,6 +4,10 @@
   "esModuleInterop": true,
   "compilerOptions": {
     "jsx": "react",
+    "paths": {
+      "react-native": ["./node_modules/react-native"],
+      "react-native-svg": ["./node_modules/react-native-svg"]
+    },
     "skipLibCheck": true
   }
 }
